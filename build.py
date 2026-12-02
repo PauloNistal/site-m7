@@ -6,8 +6,9 @@ ROOT = pathlib.Path(__file__).parent
 SITE = "https://m7automacao.com.br"
 WA = "5511968602016"
 # Fatos oficiais da empresa (usados no rodapé, schema, /contato, /sobre e llms.txt). Mudou? Troque só aqui.
-TEL_FMT = "(11) 96860-2016"          # WhatsApp oficial da M7 (atendimento pelo Miguelzinho + equipe)
-TEL_SCHEMA = "+55 11 96860-2016"
+TEL_FMT = "(11) 91301-9826"          # WhatsApp/telefone oficial da M7 (Paulo, 02/12/2026)
+TEL_WA = "5511913019826"
+TEL_SCHEMA = "+55 11 91301-9826"
 EMAIL = "contato@m7automacao.com.br"
 HORARIO = "Segunda a sexta, das 8h às 17h. No WhatsApp, o assistente virtual (Miguelzinho) atende 24 horas"
 HORARIO_CURTO = "seg. a sex., 8h às 17h · WhatsApp 24h com assistente virtual"
@@ -171,7 +172,7 @@ def page(slug, title, desc, body, casa=False, schema=None, home=False, og_type="
       <div class="stack" style="gap:12px">
         <a class="brand" href="index.html">{LOGO}<span>M7 AUTOMAÇÃO</span></a>
         <p>Automação de processos com IA para empresas de todo o Brasil. Automação residencial e predial em São Paulo e Grande SP.</p>
-        <p class="mono small foot-facts">WhatsApp: <a href="https://wa.me/{WA}" target="_blank" rel="noopener">{TEL_FMT}</a><br>E-mail: <a href="mailto:{EMAIL}">{EMAIL}</a><br>Atendimento: {HORARIO_CURTO}</p>
+        <p class="mono small foot-facts">WhatsApp: <a href="https://wa.me/{TEL_WA}" target="_blank" rel="noopener">{TEL_FMT}</a><br>E-mail: <a href="mailto:{EMAIL}">{EMAIL}</a><br>Atendimento: {HORARIO_CURTO}</p>
       </div>
       <div><h4>Soluções</h4><ul><li><a href="ia-para-empresas.html">IA para empresas</a></li><li><a href="automacao-residencial.html">Automação residencial</a></li><li><a href="condominios.html">Condomínios e prédios</a></li><li><a href="arquitetos.html">Para arquitetos</a></li></ul><h4 style="margin-top:18px">Produtos</h4><ul><li><a href="bem-te-li.html">Bem-te-li</a></li><li><a href="ia-no-colegio.html">IA no Colégio</a></li></ul></div>
       <div><h4>Conteúdo</h4><ul><li><a href="https://www.youtube.com/@M7Automa%C3%A7%C3%A3o" target="_blank" rel="noopener">YouTube</a></li><li><a href="/blog">Blog</a></li><li><a href="https://www.instagram.com/m7automacao/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://linkedin.com/company/m7automacao" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://facebook.com/m7automacao" target="_blank" rel="noopener">Facebook</a></li></ul></div>
@@ -851,7 +852,7 @@ EXTRA.append(("404.html", "Página não encontrada | M7 Automação", "Esta pág
 # ---------- Sobre e Contato (fatos em texto, para Google e assistentes de IA) ----------
 def fatos_html():
     linhas = [
-      ("WhatsApp e telefone", f'<a href="https://wa.me/{WA}" target="_blank" rel="noopener">{TEL_FMT}</a>'),
+      ("WhatsApp e telefone", f'<a href="https://wa.me/{TEL_WA}" target="_blank" rel="noopener">{TEL_FMT}</a>'),
       ("E-mail", f'<a href="mailto:{EMAIL}">{EMAIL}</a>'),
       ("Horário de atendimento", HORARIO),
       ("Região atendida", "Automação de processos com IA para empresas de todo o Brasil (atendimento online). Automação residencial e predial em São Paulo e Grande São Paulo."),
