@@ -210,5 +210,5 @@ def build(ARROW, card, faq, faq_schema, lead_form):
     col_schema = [faq_schema(col_faq), {"@context": "https://schema.org", "@type": "Course", "name": "IA no Colégio", "description": "Curso extracurricular de inteligência artificial para alunos do 3º ano do fundamental ao ensino médio e para professores.", "provider": {"@type": "Organization", "name": "M7 Automação", "sameAs": "https://m7automacao.com.br"}}]
     return [
       ("bem-te-li.html", "Bem-te-li: treino de leitura com IA para crianças | M7", "App que treina a leitura em voz alta de crianças de 7 a 10 anos e mede a evolução com IA entre as sessões. White label para clínicas e lista de espera para famílias.", bt, False, bt_schema),
-      ("ia-no-colegio.html", "IA no Colégio: curso de inteligência artificial para escolas | M7", "Curso extracurricular de IA dentro do colégio, do 3º ano do fundamental ao ensino médio, com trilha para professores. Agende uma conversa.", col, False, col_schema),
+      ("ia-no-colegio.html", "IA no Colégio: curso de inteligência artificial | M7", "Curso extracurricular de IA dentro do colégio, do 3º ano do fundamental ao ensino médio, com trilha para professores. Agende uma conversa.", col, False, col_schema),
     ]

@@ -5,6 +5,15 @@ import json, pathlib
 ROOT = pathlib.Path(__file__).parent
 SITE = "https://m7automacao.com.br"
 WA = "5511968602016"
+# Fatos oficiais da empresa (usados no rodapé, schema, /contato, /sobre e llms.txt). Mudou? Troque só aqui.
+TEL_FMT = "(11) 91301-9826"          # WhatsApp/telefone oficial da M7 (Paulo, 02/12/2026)
+TEL_WA = "5511913019826"
+TEL_SCHEMA = "+55 11 91301-9826"
+EMAIL = "contato@m7automacao.com.br"
+HORARIO = "Segunda a sexta, das 8h às 17h. No WhatsApp, o assistente virtual (Miguelzinho) atende 24 horas"
+HORARIO_CURTO = "seg. a sex., 8h às 17h · WhatsApp 24h com assistente virtual"
+ENDERECO = "São Paulo, SP"                   # só a cidade (Paulo, 02/12/2026: endereço e CNPJ não vão pro site)
+CNPJ = ""                                    # "" = não publica
 
 LOGO = '''<svg viewBox="196 88 262 302" aria-hidden="true"><path fill="rgb(158,180,213)" d="M 349.5 120 L 368.5 120 L 433.5 160 L 448 174.5 L 452 183.5 L 452 350.5 L 432.5 365 L 422.5 375 Q 418.4 378.9 409.5 378 Q 391.8 373.2 377.5 365 L 328 333.5 L 337.5 330 L 359.5 329 L 372.5 332 L 392.5 346 Q 397.9 350.6 407.5 351 L 415 345.5 L 417 341.5 L 417 317.5 L 418 316.5 L 418 240.5 L 417 237.5 L 418 234.5 L 417 233.5 L 417 186.5 L 414.5 184 L 345.5 143 L 322 127.5 L 324.5 124 L 336.5 121 L 348.5 121 L 349.5 120 Z "></path><path fill="rgb(238,69,83)" d="M 312.5 95 L 323.5 95 L 333.5 98 L 366 118.5 L 347 119.5 L 349 120.5 L 345.5 121 Q 343.8 118.3 337.5 120 Q 336 123.5 334.5 121 Q 329.1 119.1 330 122.5 L 328.5 122 Q 317.2 122.7 310.5 128 L 231.5 179 L 223 186.5 L 222 188.5 L 222 344.5 Q 226.2 349.8 234.5 351 L 244.5 347 L 266.5 332 L 294.5 317 L 297.5 314 L 308.5 309 L 317.5 308 L 318.5 309 L 326.5 309 L 349.5 316 L 362.5 322 L 369 327.5 Q 369.9 330.9 364.5 329 L 360.5 330 L 359.5 329 L 344.5 329 L 332.5 332 L 330.5 332 Q 327.2 330.9 328 333.5 L 328.5 335 Q 326.5 331 324.5 335 L 267.5 370 L 244.5 378 L 225.5 379 L 210.5 375 L 198 365.5 L 191 352.5 L 191 182.5 Q 198.1 165.1 212.5 155 L 246.5 131 L 312.5 95 Z "></path><path fill="rgb(238,69,83)" d="M 441.5 167 L 442.5 169 L 441.5 167 Z "></path><path fill="rgb(238,69,83)" d="M 288.5 188 L 345.5 188 Q 356.8 190.8 363 198.5 L 369 211.5 L 369 265.5 Q 366.3 277.8 357.5 284 L 345.5 289 L 287.5 289 Q 274.9 286.6 269 277.5 L 264 265.5 L 264 212.5 Q 266.4 200.4 274.5 194 L 283.5 189 L 288.5 188 Z "></path><path fill="rgb(238,69,83)" d="M 417.5 234 L 418 236.5 L 417 236.5 L 417.5 234 Z "></path><path fill="rgb(238,69,83)" d="M 417.5 240 L 418 272.5 L 417 272.5 L 417.5 240 Z "></path><path fill="rgb(238,69,83)" d="M 417.5 298 L 418 316.5 L 417 316.5 L 417.5 298 Z "></path><path fill="rgb(238,69,83)" d="M 426.5 371 L 425.5 373 L 426.5 371 Z "></path></svg>'''
 
@@ -86,7 +95,7 @@ def faq_schema(items):
 def faq(items):
     return '<div class="faq">' + "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in items) + "</div>"
 
-def lead_form(assunto, fields_extra, button, note='Seus dados ficam só com a M7 (<a href="/politica-de-privacidade">política de privacidade</a>). Respondemos das 8h às 20h.'):
+def lead_form(assunto, fields_extra, button, note='Seus dados ficam só com a M7 (<a href="/politica-de-privacidade">política de privacidade</a>). Equipe de seg. a sex., 8h às 17h; assistente no WhatsApp 24h.'):
     return f'''<form class="lead-form" data-assunto="{assunto}" novalidate>
   <div class="two">
     <div class="field"><label for="f-nome">Nome</label><input id="f-nome" name="nome" required autocomplete="name" placeholder="Como podemos te chamar"></div>
@@ -104,11 +113,12 @@ def page(slug, title, desc, body, casa=False, schema=None, home=False, og_type="
     og_img = SITE + "/assets/" + ("og-casa.png" if casa else "og-m7.png")
     ld = {
       "@context": "https://schema.org", "@type": "LocalBusiness",
-      "@id": SITE + "/#empresa", "name": "M7 Automação", "url": SITE + "/", "telephone": "+55 11 91301-9826",
-      "email": "contato@m7automacao.com.br", "logo": SITE + "/assets/icon-512.png", "image": SITE + "/assets/og-m7.png", "priceRange": "$$",
+      "@id": SITE + "/#empresa", "name": "M7 Automação", "url": SITE + "/", "telephone": TEL_SCHEMA,
+      "email": EMAIL, "logo": SITE + "/assets/icon-512.png", "image": SITE + "/assets/og-m7.png", "priceRange": "$$",
       "description": "Automação de processos com inteligência artificial para empresas em todo o Brasil e automação residencial e predial em São Paulo e Grande São Paulo.",
       "areaServed": ["São Paulo", "Grande São Paulo", "Brasil"],
       "address": {"@type": "PostalAddress", "addressLocality": "São Paulo", "addressRegion": "SP", "addressCountry": "BR"},
+      "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "17:00"}],
       "sameAs": ["https://www.youtube.com/@M7Automa%C3%A7%C3%A3o", "https://www.instagram.com/m7automacao/", "https://facebook.com/m7automacao", "https://linkedin.com/company/m7automacao"]
     }
     schemas = schema if isinstance(schema, list) else ([schema] if schema else [])
@@ -162,11 +172,11 @@ def page(slug, title, desc, body, casa=False, schema=None, home=False, og_type="
       <div class="stack" style="gap:12px">
         <a class="brand" href="index.html">{LOGO}<span>M7 AUTOMAÇÃO</span></a>
         <p>Automação de processos com IA para empresas de todo o Brasil. Automação residencial e predial em São Paulo e Grande SP.</p>
-        <p class="mono small">WhatsApp: (11) 96860-2016</p>
+        <p class="mono small foot-facts">WhatsApp: <a href="https://wa.me/{TEL_WA}" target="_blank" rel="noopener">{TEL_FMT}</a><br>E-mail: <a href="mailto:{EMAIL}">{EMAIL}</a><br>Atendimento: {HORARIO_CURTO}</p>
       </div>
       <div><h4>Soluções</h4><ul><li><a href="ia-para-empresas.html">IA para empresas</a></li><li><a href="automacao-residencial.html">Automação residencial</a></li><li><a href="condominios.html">Condomínios e prédios</a></li><li><a href="arquitetos.html">Para arquitetos</a></li></ul><h4 style="margin-top:18px">Produtos</h4><ul><li><a href="bem-te-li.html">Bem-te-li</a></li><li><a href="ia-no-colegio.html">IA no Colégio</a></li></ul></div>
       <div><h4>Conteúdo</h4><ul><li><a href="https://www.youtube.com/@M7Automa%C3%A7%C3%A3o" target="_blank" rel="noopener">YouTube</a></li><li><a href="/blog">Blog</a></li><li><a href="https://www.instagram.com/m7automacao/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://linkedin.com/company/m7automacao" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://facebook.com/m7automacao" target="_blank" rel="noopener">Facebook</a></li></ul></div>
-      <div><h4>Atendimento</h4><ul><li>IA: todo o Brasil, online</li><li>Residencial e predial: São Paulo e Grande SP</li><li><a data-wa="Olá! Vim pelo site da M7 Automação.">Chamar no WhatsApp</a></li></ul></div>
+      <div><h4>Atendimento</h4><ul><li>IA: todo o Brasil, online</li><li>Residencial e predial: São Paulo e Grande SP</li><li><a data-wa="Olá! Vim pelo site da M7 Automação.">Chamar no WhatsApp</a></li><li><a href="/sobre">Sobre a M7</a></li><li><a href="/contato">Contato</a></li></ul></div>
     </div>
     <div class="legal"><span>© 2026 M7 Automação. Todos os direitos reservados.</span><span><a href="/politica-de-privacidade">Política de privacidade</a> · Projetos independentes de marca.</span></div>
   </div>
@@ -690,13 +700,19 @@ PAGES = [
   ("index.html", "M7 Automação | IA para empresas e casas inteligentes em SP", "Agentes de IA que atendem e vendem pela sua empresa e automação residencial e predial sob medida em São Paulo. Converse com nosso assistente.", home, False, None),
   ("ia-para-empresas.html", "Automação de Processos com IA para Pequenas Empresas | M7", "Agentes de IA no WhatsApp, agenda, orçamentos e integrações para micro e pequenas empresas de todo o Brasil. Faça o Raio-X de Automação gratuito.", ia, False, ia_schema),
   ("automacao-residencial.html", "Automação Residencial em São Paulo | M7 Automação", "Iluminação, som, climatização, segurança e Wi-Fi integrados. Projetos de automação residencial sob medida em São Paulo e Grande SP.", res, True, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in res_faq]}),
-  ("condominios.html", "Automação para Condomínios e Prédios em SP | M7 Automação", "Controle de acesso, câmeras, economia de energia e atendimento a moradores com IA para condomínios em São Paulo e Grande SP.", con, True, faq_schema(con_faq)),
+  ("condominios.html", "Automação para Condomínios e Prédios em SP | M7", "Controle de acesso, câmeras, economia de energia e atendimento a moradores com IA para condomínios em São Paulo e Grande SP.", con, True, faq_schema(con_faq)),
   *PRODUTOS,
   ("arquitetos.html", "Automação para Arquitetos e Projetos de Interiores | M7", "Parceria técnica em automação, áudio e vídeo e rede para escritórios de arquitetura em São Paulo. Infraestrutura pensada desde a planta.", arq, True, faq_schema(arq_faq)),
 ]
 
 # ---------- Blog (posts migrados do WordPress, mesmos endereços) ----------
 CONTATO_EMAIL = "contato@m7automacao.com.br"
+
+SEO_TITLES = {  # <title> curto (até 60 caracteres); o H1 mantém o título completo
+  "automacao-de-processos-por-onde-comecar": "Automação de processos: por onde começar | M7",
+  "inteligencia-artificial-reduzir-tarefas-manuais": "IA para reduzir tarefas manuais na empresa | M7",
+  "automacao-residencial-conforto-seguranca-economia": "Automação residencial: conforto, segurança e economia",
+}
 
 POSTS = [
   ("automacao-de-processos-por-onde-comecar", "Automação de processos: por onde começar sem complicar a operação",
@@ -775,14 +791,14 @@ for slug, t, d, date, cat, cta_url, cta_txt, casa, html in POSTS:
 <div class="post-cta"><div><b>Quer aplicar isso no seu caso?</b><p>Conte rapidinho o seu cenário e a gente mostra por onde começar.</p></div><a class="btn btn-red" href="{cta_url}">{cta_txt} {ARROW}</a></div>
 </article>
 <aside class="post-side"><div class="side-box"><span class="side-title">Neste artigo</span><ol>{toc}</ol></div>
-<div class="side-box side-cta"><b>Fale com a M7</b><p>Respondemos pelo WhatsApp das 8h às 20h.</p><a class="btn btn-wa btn-sm" data-wa="Olá! Li o artigo &quot;{t}&quot; no site e quero conversar."><span class="wa-icon"></span> WhatsApp</a></div>
+<div class="side-box side-cta"><b>Fale com a M7</b><p>Equipe de seg. a sex., 8h às 17h. Assistente no WhatsApp 24h.</p><a class="btn btn-wa btn-sm" data-wa="Olá! Li o artigo &quot;{t}&quot; no site e quero conversar."><span class="wa-icon"></span> WhatsApp</a></div>
 <a class="side-back" href="/blog">← Todos os artigos</a></aside>
 </div></section>'''
     schema = [{"@context": "https://schema.org", "@type": "BlogPosting", "headline": t, "description": d, "datePublished": date, "dateModified": date,
-               "author": {"@type": "Organization", "name": "M7 Automação", "url": SITE + "/"}, "publisher": {"@id": SITE + "/#empresa"},
+               "author": {"@type": "Organization", "name": "M7 Automação", "url": SITE + "/sobre"}, "publisher": {"@id": SITE + "/#empresa"},
                "mainEntityOfPage": SITE + "/" + slug, "image": SITE + "/assets/" + ("og-casa.png" if casa else "og-m7.png"), "inLanguage": "pt-BR"},
               crumbs([("Início", "/"), ("Blog", "/blog"), (t, "/" + slug)])]
-    EXTRA.append((slug + ".html", f"{t} | M7", d, body, casa, schema, {"og_type": "article"}))
+    EXTRA.append((slug + ".html", SEO_TITLES.get(slug, f"{t} | M7"), d, body, casa, schema, {"og_type": "article"}))
 
 blog_list = "".join(f'<a class="post-card{" casa-tone" if cs else ""}" href="/{s}"><div class="pc-top"><span class="chip">{c}</span><span class="pc-date">{data_br(dt)}</span></div><h2>{t}</h2><p>{d}</p><span class="pc-more">Ler artigo {ARROW}</span></a>' for s, t, d, dt, c, _u1, _u2, cs, _h in POSTS)
 EXTRA.append(("blog.html", "Blog M7 Automação | IA para empresas e casa inteligente", "Artigos práticos sobre automação de processos com IA para pequenas empresas e automação residencial em São Paulo.",
@@ -833,6 +849,91 @@ EXTRA.append(("404.html", "Página não encontrada | M7 Automação", "Esta pág
 <a class="btn btn-red" href="/">Início</a><a class="btn btn-glass" href="/ia-para-empresas">IA para empresas</a><a class="btn btn-glass" href="/automacao-residencial">Automação residencial</a><a class="btn btn-glass" href="/condominios">Condomínios</a><a class="btn btn-glass" href="/arquitetos">Arquitetos</a><a class="btn btn-glass" href="/blog">Blog</a></div></div></section>''',
   False, None, {"noindex": True, "canon_path": "/404"}))
 
+# ---------- Sobre e Contato (fatos em texto, para Google e assistentes de IA) ----------
+def fatos_html():
+    linhas = [
+      ("WhatsApp e telefone", f'<a href="https://wa.me/{TEL_WA}" target="_blank" rel="noopener">{TEL_FMT}</a>'),
+      ("E-mail", f'<a href="mailto:{EMAIL}">{EMAIL}</a>'),
+      ("Horário de atendimento", HORARIO),
+      ("Região atendida", "Automação de processos com IA para empresas de todo o Brasil (atendimento online). Automação residencial e predial em São Paulo e Grande São Paulo."),
+      ("Endereço", ENDERECO),
+    ] + ([("CNPJ", CNPJ)] if CNPJ else []) + [
+      ("Redes", '<a href="https://www.instagram.com/m7automacao/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.youtube.com/@M7Automa%C3%A7%C3%A3o" target="_blank" rel="noopener">YouTube</a> · <a href="https://linkedin.com/company/m7automacao" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://facebook.com/m7automacao" target="_blank" rel="noopener">Facebook</a>'),
+    ]
+    return '<ul class="fatos">' + "".join(f"<li><strong>{k}:</strong> {v}</li>" for k, v in linhas) + "</ul>"
+
+contato_body = head_block("Contato", "Fale com a <strong>M7 Automação.</strong>", "Resposta rápida pelo WhatsApp. Conte o que você quer automatizar: empresa, casa ou condomínio.") + f'''
+<section class="band" style="border-top:0;padding-top:0"><div class="wrap narrow"><article class="prose">
+<h2>Dados de contato</h2>
+{fatos_html()}
+<p>O primeiro atendimento no WhatsApp pode ser feito pelo Miguelzinho, o assistente virtual da M7, sempre com a nossa equipe acompanhando.</p>
+<div class="row" style="flex-wrap:wrap;gap:12px;margin:8px 0 28px"><a class="btn btn-wa" data-wa="Olá! Vim pela página de contato do site da M7 Automação."><span class="wa-icon"></span> Chamar no WhatsApp</a><a class="btn btn-glass" href="mailto:{EMAIL}">Enviar e-mail</a></div>
+<h2>Por onde começar</h2>
+<ul><li><a href="/ia-para-empresas">Automação de processos com IA</a> para micro e pequenas empresas, em todo o Brasil.</li><li><a href="/automacao-residencial">Automação residencial</a> em São Paulo e Grande SP.</li><li><a href="/condominios">Condomínios e prédios</a> em São Paulo e Grande SP.</li><li><a href="/arquitetos">Parceria com arquitetos</a> e escritórios de interiores.</li></ul>
+<p>Quer conhecer a empresa antes? Veja <a href="/sobre">quem é a M7</a>.</p>
+</article></div></section>'''
+contato_schema = [{"@context": "https://schema.org", "@type": "ContactPage", "name": "Contato | M7 Automação", "url": SITE + "/contato", "about": {"@id": SITE + "/#empresa"}},
+                  crumbs([("Início", "/"), ("Contato", "/contato")])]
+
+sobre_body = head_block("Sobre a M7", "Tecnologia que <strong>trabalha por você.</strong>", "A M7 Automação é uma empresa de São Paulo com duas frentes: automação de processos com inteligência artificial para empresas e automação residencial e predial.") + f'''
+<section class="band" style="border-top:0;padding-top:0"><div class="wrap narrow"><article class="prose">
+<h2>O que a M7 faz</h2>
+<p><strong>A M7 Automação cria agentes de IA e automações para micro e pequenas empresas de todo o Brasil e projeta casas e prédios inteligentes em São Paulo e Grande SP.</strong></p>
+<ul>
+<li><strong><a href="/ia-para-empresas">Automação de processos com IA</a>:</strong> agentes que atendem e vendem pelo WhatsApp, agenda que se confirma sozinha, orçamentos, CRM e integrações entre sistemas. Atendimento online para todo o Brasil.</li>
+<li><strong><a href="/automacao-residencial">Automação residencial</a>:</strong> iluminação, cenas, som, climatização, persianas, segurança e Wi-Fi integrados em um só controle, com projeto sob medida.</li>
+<li><strong><a href="/condominios">Automação predial e condomínios</a>:</strong> controle de acesso, câmeras, economia de energia e atendimento a moradores com IA.</li>
+<li><strong><a href="/arquitetos">Parceria com arquitetos</a>:</strong> infraestrutura de automação, áudio e vídeo e rede pensada desde a planta.</li>
+</ul>
+<h2>Produtos próprios de IA</h2>
+<p>Além dos projetos sob medida, a M7 empacota agentes de IA em produtos: o <a href="/bem-te-li">Bem-te-li</a>, que acompanha a leitura de crianças junto com clínicas e famílias, e o <a href="/ia-no-colegio">IA no Colégio</a>, curso extracurricular de inteligência artificial para colégios particulares.</p>
+<h2>Como trabalhamos</h2>
+<p>Começamos entendendo a rotina real, da empresa ou da casa. Depois desenhamos o projeto, implantamos por etapas e acompanhamos o resultado. A tecnologia tem que simplificar a operação, não criar mais uma camada de complexidade.</p>
+<h2>Quem lidera</h2>
+<p>A M7 Automação é liderada por <strong>Paulo Nistal</strong>, responsável pelos projetos, pela área comercial e pela relação com os clientes.</p>
+<h2>Dados da empresa</h2>
+{fatos_html()}
+<p>Veja projetos entregues e depoimentos no nosso <a href="https://www.youtube.com/@M7Automa%C3%A7%C3%A3o" target="_blank" rel="noopener">canal do YouTube</a> ou <a href="/contato">fale com a gente</a>.</p>
+</article></div></section>'''
+sobre_schema = [{"@context": "https://schema.org", "@type": "AboutPage", "name": "Sobre a M7 Automação", "url": SITE + "/sobre", "about": {"@id": SITE + "/#empresa"}},
+                crumbs([("Início", "/"), ("Sobre", "/sobre")])]
+
+EXTRA.append(("sobre.html", "Sobre a M7 Automação | IA, residencial e predial em SP", "Quem é a M7 Automação: automação de processos com IA para empresas de todo o Brasil e automação residencial e predial em São Paulo e Grande SP.", sobre_body, False, sobre_schema, {}))
+EXTRA.append(("contato.html", "Contato | M7 Automação", f"Fale com a M7 Automação: WhatsApp {TEL_FMT}, e-mail {EMAIL}. IA para empresas em todo o Brasil; automação residencial e predial em SP.", contato_body, False, contato_schema, {}))
+
+# ---------- llms.txt (resumo do site para assistentes de IA) ----------
+_cnpj_llms = f"\n- CNPJ: {CNPJ}" if CNPJ else ""
+LLMS = f"""# M7 Automação
+
+> Empresa de São Paulo que faz automação de processos com inteligência artificial para micro e pequenas empresas de todo o Brasil e automação residencial e predial em São Paulo e Grande São Paulo.
+
+- WhatsApp e telefone: {TEL_FMT}
+- E-mail: {EMAIL}
+- Horário de atendimento: {HORARIO}
+- Região atendida: IA para empresas em todo o Brasil (online); residencial e predial em São Paulo e Grande SP
+- Endereço: {ENDERECO}{_cnpj_llms}
+
+## Serviços
+
+- [Automação de processos com IA]({SITE}/ia-para-empresas): agentes de IA no WhatsApp, agenda, orçamentos, CRM e integrações para pequenas empresas
+- [Automação residencial]({SITE}/automacao-residencial): iluminação, cenas, som, clima, persianas, segurança e Wi-Fi integrados, projeto sob medida
+- [Condomínios e prédios]({SITE}/condominios): controle de acesso, câmeras, economia de energia e atendimento a moradores com IA
+- [Para arquitetos]({SITE}/arquitetos): parceria técnica em automação, áudio e vídeo e rede desde a planta
+
+## Produtos de IA
+
+- [Bem-te-li]({SITE}/bem-te-li): acompanhamento de leitura infantil com IA para clínicas, profissionais e famílias
+- [IA no Colégio]({SITE}/ia-no-colegio): curso extracurricular de inteligência artificial para colégios particulares
+
+## Empresa
+
+- [Sobre a M7]({SITE}/sobre)
+- [Contato]({SITE}/contato)
+- [Blog]({SITE}/blog)
+- [YouTube](https://www.youtube.com/@M7Automa%C3%A7%C3%A3o)
+"""
+(ROOT / "llms.txt").write_text(LLMS, encoding="utf-8")
+
 import re as _re
 SLUGS = [s.replace(".html", "") for s, *_ in PAGES] + [s.replace(".html", "") for s, *_ in EXTRA]
 def clean_links(html):
@@ -849,7 +950,7 @@ for slug, title, desc, body, casa, schema, kw in EXTRA:
 (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
 import datetime as _dt
 HOJE = _dt.date.today().isoformat()
-SITEMAP = [("", HOJE)] + [(s.replace(".html", ""), HOJE) for s, *_ in PAGES[1:]] + [("blog", HOJE)] + [(p[0], p[3]) for p in POSTS] + [("politica-de-privacidade", HOJE)]
+SITEMAP = [("", HOJE)] + [(s.replace(".html", ""), HOJE) for s, *_ in PAGES[1:]] + [("sobre", HOJE), ("contato", HOJE), ("blog", HOJE)] + [(p[0], p[3]) for p in POSTS] + [("politica-de-privacidade", HOJE)]
 urls = "".join(f"<url><loc>{SITE}/{u}</loc><lastmod>{d}</lastmod></url>" for u, d in SITEMAP)
 (ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n', encoding="utf-8")
 R = lambda a, b: {"source": a, "destination": b, "permanent": True}
